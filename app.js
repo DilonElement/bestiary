@@ -270,7 +270,7 @@ function createMonsterPage(monster, pageNum) {
             <div class="stat-item-page">
                 <div class="stat-item-label-page">Скорость</div>
                 <div class="stat-item-value-page number-white">
-                    ${speed.walk ? `${speed.walk} фт` : '—'}${speed.fly ? `, полёт ${speed.fly} фт` : ''}${speed.swim ? `, плавание ${speed.swim} фт` : ''}${speed.climb ? `, лазание ${speed.climb} фт` : ''}
+                    ${speed.walk ? `${speed.walk} фт` : '—'}${speed.fly ? `, полёт ${speed.fly} фт` : ''}${speed.swim ? `, плавание ${speed.swim} фт` : ''}${speed.climb ? `, лазание ${speed.climb} фт` : ''}${speed.burrow ? `, копание ${speed.burrow} фт` : ''}
                 </div>
             </div>
         </div>
@@ -479,12 +479,14 @@ function renderActions(monster) {
     // Траиты
     if (traitsRaw.trim()) {
         html += `<div style="margin-bottom: 1rem;"><div style="font-weight: 600; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 0.5rem;">Особенности</div>`;
-        traitsRaw.split('|').forEach(trait => {
+        traitsRaw.split('\n').forEach(trait => {
             const t = trait.trim();
             if (!t) return;
             const parts = t.split('|');
             const name = parts[0].trim();
-            const desc = parts.slice(1).join('|').trim();
+            const last = parts[parts.length - 1].trim();
+            const descParts = last === 'trait' ? parts.slice(1, -1) : parts.slice(1);
+            const desc = descParts.join('|').trim();
             const typeLabel = typeRu['trait'] || 'особенность';
             html += `<div class="action-item-page"><div class="action-header-page"><div class="action-name-page">${escapeHtml(name)}</div><div class="action-type-page trait">${typeLabel}</div></div><div class="action-desc-page">${escapeHtml(desc)}</div></div>`;
         });
@@ -494,7 +496,7 @@ function renderActions(monster) {
     // Действия
     if (actionsRaw.trim()) {
         html += `<div style="margin-bottom: 1rem;"><div style="font-weight: 600; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 0.5rem;">Действия</div>`;
-        actionsRaw.split('|').forEach((action, i) => {
+        actionsRaw.split('\n').forEach((action, i) => {
             const a = action.trim();
             if (!a) return;
             const parts = a.split('|');
@@ -511,7 +513,7 @@ function renderActions(monster) {
     // Легендарные действия
     if (legendaryRaw.trim()) {
         html += `<div style="margin-bottom: 1rem;"><div style="font-weight: 600; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 0.5rem;">Легендарные действия</div>`;
-        legendaryRaw.split('|').forEach((action, i) => {
+        legendaryRaw.split('\n').forEach((action, i) => {
             const a = action.trim();
             if (!a) return;
             const parts = a.split('|');
@@ -527,7 +529,7 @@ function renderActions(monster) {
     // Действия логова
     if (lairRaw.trim()) {
         html += `<div style="margin-bottom: 1rem;"><div style="font-weight: 600; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 0.5rem;">Действия логова</div>`;
-        lairRaw.split('|').forEach((action, i) => {
+        lairRaw.split('\n').forEach((action, i) => {
             const a = action.trim();
             if (!a) return;
             const typeLabel = typeRu['lair'] || 'логово';
@@ -539,7 +541,7 @@ function renderActions(monster) {
     // Региональные эффекты
     if (regionalRaw.trim()) {
         html += `<div style="margin-bottom: 1rem;"><div style="font-weight: 600; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 0.5rem;">Региональные эффекты</div>`;
-        regionalRaw.split('|').forEach((effect, i) => {
+        regionalRaw.split('\n').forEach((effect, i) => {
             const e = effect.trim();
             if (!e) return;
             const typeLabel = typeRu['regional'] || 'регион';
